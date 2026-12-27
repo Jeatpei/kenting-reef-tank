@@ -1,0 +1,498 @@
+/* styles.css — 墾丁星光海生館：通透海洋玻璃風格（桌機＋手機 390px 零爆版零重疊） */
+
+:root {
+  --glass: rgba(5, 22, 44, 0.72);
+  --glass-strong: rgba(5, 22, 44, 0.90);
+  --border: rgba(186, 230, 253, 0.22);
+  --text: #f0f9ff;
+  --muted: #bae6fd;
+  --aqua: #38bdf8;
+  --gold: #fde047;
+  --pink: #f472b6;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #041629;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#reef-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+/* Zen Pure Aquarium Mode */
+body.is-zen #hud-top,
+body.is-zen #bottom-dock-wrap {
+  display: none !important;
+}
+
+.zen-exit-btn {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 40;
+  background: rgba(5, 22, 44, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(186, 230, 253, 0.3);
+  color: #e0f2fe;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Floating Top Bar */
+.hud-top {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.hud-group {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 6px 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.brand-chip {
+  gap: 8px;
+}
+
+.brand-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+  object-fit: cover;
+}
+
+.brand-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.stats-bar {
+  gap: 10px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-chip {
+  white-space: nowrap;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(186, 230, 253, 0.18);
+  background: rgba(12, 42, 74, 0.65);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(14, 74, 120, 0.88);
+}
+
+.hud-btn:active {
+  transform: scale(0.96);
+}
+
+.hud-btn.active {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(125, 211, 252, 0.75);
+  color: #e0f2fe;
+}
+
+.hud-btn.active-sky {
+  background: rgba(45, 212, 191, 0.26);
+  border-color: rgba(94, 234, 212, 0.7);
+  color: #ccfbf1;
+}
+
+.hud-btn.active-pink {
+  background: rgba(244, 114, 182, 0.28);
+  border-color: rgba(244, 114, 182, 0.75);
+  color: #fce7f3;
+}
+
+/* Toast Banner */
+.toast-banner {
+  position: fixed;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(5, 22, 44, 0.92);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  color: #fef08a;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  z-index: 40;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 24px);
+  text-align: center;
+}
+
+/* Bottom Floating Interaction Dock */
+.bottom-dock-wrap {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.mode-tip {
+  pointer-events: auto;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  color: #e0f2fe;
+  max-width: 100%;
+  text-align: center;
+}
+
+.bottom-dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(186, 230, 253, 0.16);
+  background: rgba(12, 42, 74, 0.65);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.mode-btn:hover {
+  background: rgba(14, 74, 120, 0.9);
+  transform: translateY(-1px);
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(45, 212, 191, 0.28));
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.45);
+}
+
+.mode-btn-gold {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.26), rgba(244, 114, 182, 0.22));
+  border-color: rgba(253, 224, 71, 0.55);
+  color: #fef9c3;
+}
+
+/* Shop & Dex Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 12, 26, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 60;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: #08203a;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.modal-tab {
+  border: 1px solid rgba(186, 230, 253, 0.2);
+  background: rgba(12, 42, 74, 0.6);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 7px 13px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-tab.active {
+  background: rgba(56, 189, 248, 0.3);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.shop-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(4, 20, 40, 0.78);
+  border: 1px solid rgba(186, 230, 253, 0.16);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+
+.shop-item.locked {
+  opacity: 0.56;
+  filter: grayscale(0.75);
+}
+
+.si-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.si-ico {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.si-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.si-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #bae6fd;
+  margin-left: 4px;
+}
+
+.si-badge.rare-傳說 {
+  background: rgba(251, 191, 36, 0.25);
+  color: #fef08a;
+}
+
+.si-badge.rare-史詩 {
+  background: rgba(192, 132, 252, 0.25);
+  color: #f3e8ff;
+}
+
+.si-lore {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.si-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.si-owned {
+  font-size: 0.72rem;
+  color: #7dd3fc;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(186, 230, 253, 0.15);
+}
+
+/* Mobile Responsive (390x844 crisp fit!) */
+@media (max-width: 780px) {
+  .hud-top {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    gap: 5px;
+  }
+
+  .hud-group {
+    padding: 5px 8px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+
+  .brand-chip img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .stats-bar {
+    gap: 7px;
+    font-size: 0.76rem;
+  }
+
+  .hud-btn {
+    padding: 5px 7px;
+    font-size: 0.72rem;
+  }
+
+  .mode-tip {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+
+  .bottom-dock-wrap {
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+  }
+
+  .bottom-dock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 5px;
+    padding: 5px;
+    overflow: visible;
+    border-radius: 16px;
+  }
+
+  .mode-btn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    font-size: 0.72rem;
+    border-radius: 11px;
+  }
+
+  .m-ico {
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toast-banner {
+    top: 148px;
+  }
+}

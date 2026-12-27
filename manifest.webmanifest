@@ -1,0 +1,24 @@
+{
+  "name": "墾丁星光海生館：活生態珊瑚礁水族箱",
+  "short_name": "墾丁海生館",
+  "description": "純瀏覽器 24 小時活生態珊瑚礁水族箱：16 種台灣海洋生物群游 AI、撒飼料餵食成長繁殖、逗魚刷玻璃、珊瑚造景與深夜夜光藍燈模式！",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#041629",
+  "theme_color": "#062540",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>墾丁星光海生館：活生態珊瑚礁水族箱</title>
+  <meta name="description" content="24小時活生態珊瑚礁水族箱：16種台灣海洋生物群游AI、撒飼料成長繁殖、逗魚河豚鼓氣、刷玻璃、珊瑚造景與深夜夜光藍燈模式！" />
+  <meta name="theme-color" content="#062540" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="reef-canvas" aria-label="墾丁星光海生館活生態珊瑚礁水族箱"></canvas>
+
+  <!-- Floating Top Glass Bar -->
+  <header class="hud-top" id="hud-top">
+    <div class="hud-group brand-chip">
+      <img src="./assets/icon-192.png" alt="墾丁海生館圖示" />
+      <div>
+        <div class="brand-title">墾丁星光海生館</div>
+        <div class="brand-sub">活生態珊瑚礁水族箱</div>
+      </div>
+    </div>
+
+    <div class="hud-group stats-bar">
+      <span class="stat-chip" title="海洋珍珠貝幣（餵魚、刷玻璃或點擊發光珍珠獲得）">🐚 <strong id="stat-pearls">200</strong></span>
+      <span class="stat-chip" title="缸內海洋生物數量">🐠 <strong id="stat-count">11</strong>/45</span>
+      <span class="stat-chip" title="玻璃清澈度">✨ <strong id="stat-clean">98%</strong></span>
+      <span class="stat-chip" title="台灣海洋圖鑑收集進度">📖 <strong id="stat-dex">8/16</strong></span>
+    </div>
+
+    <div class="hud-group actions-bar">
+      <button id="btn-light-day" class="hud-btn active" data-light="day" type="button" title="墾丁碧海晴空">☀️ 日光</button>
+      <button id="btn-light-sunset" class="hud-btn" data-light="sunset" type="button" title="關山夕陽餘暉">🌇 夕陽</button>
+      <button id="btn-light-night" class="hud-btn" data-light="night" type="button" title="深夜夜光藍燈模式（珊瑚水母發光！）">🌌 夜光藍燈</button>
+      <button id="btn-bubbles" class="hud-btn active-sky" type="button" title="開關打氣機氣泡">🫧</button>
+      <button id="btn-ambience" class="hud-btn" type="button" title="開關療癒深海氣泡水聲">🌊 水聲</button>
+      <button id="btn-sandbox" class="hud-btn" type="button" title="切換無限珍珠自由造景沙盒模式">🎨 沙盒</button>
+      <button id="btn-snap" class="hud-btn" type="button" title="拍下海生館美照 PNG">📸</button>
+      <button id="btn-zen" class="hud-btn" type="button" title="隱藏全部介面，純粹當療癒觀賞魚缸">⛶ 觀賞</button>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner" hidden></div>
+
+  <!-- Zen Pure Display Exit Pill -->
+  <button id="btn-zen-exit" class="zen-exit-btn" type="button" hidden>👁️ 顯示控制列</button>
+
+  <!-- Bottom Floating Interaction Dock -->
+  <div class="bottom-dock-wrap" id="bottom-dock-wrap">
+    <div id="mode-tip" class="mode-tip">🍤 點擊水中任意處撒飼料，看魚群搶食長大、掉落發光珍珠！</div>
+    <nav class="bottom-dock" aria-label="水族箱互動模式">
+      <button class="mode-btn active" data-mode="feed" type="button">
+        <span class="m-ico">🍤</span>
+        <span class="m-lbl">撒飼料</span>
+      </button>
+      <button class="mode-btn" data-mode="tease" type="button">
+        <span class="m-ico">👆</span>
+        <span class="m-lbl">逗魚互動</span>
+      </button>
+      <button class="mode-btn" data-mode="clean" type="button">
+        <span class="m-ico">🧽</span>
+        <span class="m-lbl">刷玻璃</span>
+      </button>
+      <button id="btn-shop" class="mode-btn mode-btn-gold" type="button">
+        <span class="m-ico">🪸</span>
+        <span class="m-lbl">買魚＆造景</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shop, Reef Decor & 16-Species Marine Dex Modal -->
+  <div id="shop-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="shop-title">🪸 墾丁海生館商店＆海洋圖鑑</h2>
+          <div class="modal-sub">目前持有：🐚 <strong id="modal-pearls">200</strong>（點開「🎨 沙盒」可免費隨意放養全物種！）</div>
+        </div>
+        <button id="btn-close-shop" class="hud-btn" type="button">✕ 關閉</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-tab="fish" type="button">🐠 新增台灣魚群 (16種)</button>
+        <button class="modal-tab" data-tab="decor" type="button">🪸 珊瑚礁造景 (8種)</button>
+        <button class="modal-tab" data-tab="dex" type="button">📖 我的海洋圖鑑</button>
+      </div>
+
+      <div id="tab-fish" class="card-grid"></div>
+      <div id="tab-decor" class="card-grid" hidden></div>
+      <div id="tab-dex" class="card-grid" hidden></div>
+
+      <div class="modal-footer">
+        <button id="btn-clear-decor" class="hud-btn" type="button">🧹 移除最後一座造景</button>
+        <button id="btn-mute" class="hud-btn" type="button">🔊 音效：開</button>
+        <button id="btn-reset-tank" class="hud-btn" type="button">🔄 重置初心珊瑚礁</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
